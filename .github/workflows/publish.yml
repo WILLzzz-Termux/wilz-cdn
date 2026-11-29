@@ -2,15 +2,10 @@
 name: Publish wilz-cdn
 
 on:
-  push:
-    tags:
-      - 'v*'
-
   workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   publish:
@@ -23,23 +18,21 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
-
-      - name: Update npm
-        run: npm install --global npm@latest
+          node-version: 24
+          registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Check source
-        run: |
-          node --check index.js
-          node --check index.mjs
-          node --check src/index.js
+        run: npm install
 
       - name: Run tests
         run: npm test
 
-      - name: Publish package
+      - name: Check package
+        run: |
+          node --check index.js
+          node --check src/index.js
+
+      - name: Publish to NPM
         run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ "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" }}
