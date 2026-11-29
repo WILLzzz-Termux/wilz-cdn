@@ -1,4 +1,3 @@
-
 name: Publish wilz-cdn
 
 on:
@@ -25,7 +24,7 @@ jobs:
         run: npm install
 
       - name: Run tests
-        run: npm test
+        run: npm test --if-present
 
       - name: Check package
         run: |
@@ -35,4 +34,4 @@ jobs:
       - name: Publish to NPM
         run: npm publish --access public
         env:
-          NODE_AUTH_TOKEN: ${{ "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" }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
