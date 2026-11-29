@@ -1,0 +1,53 @@
+
+{
+  "name": "wilz-cdn",
+  "version": "1.0.0",
+  "description": "Upload images, videos, audio and files to Wilz CDN.",
+  "main": "index.js",
+  "module": "index.mjs",
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.mjs",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "wilz",
+    "wilz-cdn",
+    "cdn",
+    "upload",
+    "tourl",
+    "image-upload",
+    "video-upload",
+    "file-upload"
+  ],
+  "author": "WILLzzz",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WILLzzz-Termux/wilz-cdn.git"
+  },
+  "homepage": "https://github.com/WILLzzz-Termux/wilz-cdn#readme",
+  "bugs": {
+    "url": "https://github.com/WILLzzz-Termux/wilz-cdn/issues"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "form-data": "^4.0.4"
+  }
+}
